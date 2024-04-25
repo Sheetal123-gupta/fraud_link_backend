@@ -1,0 +1,59 @@
+body {
+            background-image: url('/static/images/home.jpg');
+
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-size: cover;
+          }
+          
+          /* Styles for the navbar */
+        .navbar {
+            background-color: white;
+            color: black;
+        }
+        
+        /* Styles for the unordered list */
+        .navbar ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* Styles for list items */
+        .navbar li {
+            display: inline;
+            margin-right: 70px; /* Adjust the spacing between links */
+        }
+        
+        /* Styles for anchor (link) elements */
+        .navbar li a {
+            text-decoration: none;
+            color: black;
+            font-size: 25px;
+        }
+        .navbar li.auth {
+            float: right;
+          }
+        p{
+            padding-top: 120px;
+            margin-left: 50px;
+            color: azure;
+            font-size: 65px;
+          }
+        h2{
+            margin-right: 170px;
+            padding-top:200p;
+            color: ghostwhite;
+            margin-left: 50px;
+            font-size:35px;
+            justify-content: center;
+        }
+        h3{
+            padding-bottom:230;
+            color: whitesmoke;
+            margin-left: 50px;
+            font-size: 30px;
+        }
+        
+        
+          
