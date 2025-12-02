@@ -11,7 +11,7 @@ from sklearn.naive_bayes import MultinomialNB
 # ------------------------------
 
 phish_data = pd.read_csv('phishing_site_urls.csv')
-
+print("Phishing labels:", phish_data['status'].unique()) 
 
 
 X_train, X_test, y_train, y_test = train_test_split(
@@ -20,7 +20,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 pipeline_url = make_pipeline(
     CountVectorizer(stop_words='english'),
-    LogisticRegression()
+    LogisticRegression(class_weight="balanced", max_iter=1000)
 )
 pipeline_url.fit(X_train, y_train)
 
@@ -33,7 +33,8 @@ print("✅ phishing.pkl saved!")
 # ------------------------------
 # Make sure you have a dataset with columns: "EmailText" and "Label"
 spam_data = pd.read_csv('sheetal.csv')
-print("Available email dataset ",spam_data.columns)
+print("Spam labels:", spam_data['label'].unique())
+#print("Available email dataset ",spam_data.columns)
 print(spam_data.head())
 X_train, X_test, y_train, y_test = train_test_split(
     spam_data['sms'], spam_data['label'], test_size=0.2, random_state=42

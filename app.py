@@ -58,6 +58,8 @@ if __name__ == "__main__":
     app.run(debug=True, port=5001)
 '''
 
+
+'''
 from flask import Flask, render_template, request
 import pickle
 from sklearn.feature_extraction.text import CountVectorizer
@@ -106,3 +108,52 @@ def search_email():
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
+'''
+
+
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+import pickle
+from pymongo import MongoClient
+
+app = Flask(__name__)
+CORS(app)  # allow requests from React
+
+# Load trained models
+url_model = pickle.load(open("phishing.pkl", "rb"))
+email_model = pickle.load(open("spam_mail_model.pkl", "rb"))
+
+# Connect MongoDB
+client = MongoClient("mongodb://localhost:27017/")
+db = client["contact_db"]
+messages_collection = db["messages"]
+
+@app.route("/api/check_url", methods=["POST"])
+def check_url():
+    data = request.get_json()
+    url = data.get("url", "")
+
+    prediction = url_model.predict([url])[0]
+    print("DEBUG URL PREDICTION :- ",prediction)
+    return jsonify({"url": url, "result": "Safe" if prediction == "legitimate" else "Unsafe"})
+
+@app.route("/api/check_email", methods=["POST"])
+def check_email():
+    data = request.get_json()
+    email_content = data.get("emailContent", "")
+
+    prediction = email_model.predict([email_content])[0]
+    print("DEBUG EMAIL PROTECTION :- ",prediction)
+    return jsonify({"content": email_content, "result": "Safe" if prediction == 0 else "Spam"})
+
+@app.route("/api/contact", methods=["POST"])
+def contact():
+    data = request.get_json()
+    if not data:
+        return jsonify({"error": "No data provided"}), 400
+    
+    messages_collection.insert_one(data)
+    return jsonify({"message": "Contact form submitted successfully!"}), 201
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)
